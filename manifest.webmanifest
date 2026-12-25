@@ -1,0 +1,15 @@
+{
+  "name": "Summer 2027 Internship Tracker",
+  "short_name": "Internships",
+  "description": "Track 100 target companies for a Summer 2027 internship.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#efe6da",
+  "theme_color": "#efe6da",
+  "categories": ["productivity", "education"],
+  "icons": [
+    {"src": "icons/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any"}
+  ]
+}

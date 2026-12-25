@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Summer 2027 Internship Tracker</title>
+<meta name="description" content="A calm, balanced tracker for 100 target companies — Summer 2027 internship search.">
+<meta name="theme-color" content="#efe6da">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Internships">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cream:#efe6da;--paper:#f6efe5;--brown:#5a3226;--brown-soft:#7a4d3c;--blue:#9db7d8;--blue-deep:#5f7fa6;--taupe:#b9a290;--line:rgba(90,50,38,.22);--serif:"DM Serif Display","Fraunces",Georgia,serif;--text:"Fraunces",Georgia,serif;--sans:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--brown);font-family:var(--sans);background:var(--cream);position:relative;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.page{position:relative;width:min(1320px,calc(100% - 48px));margin:0 auto;padding:44px 0 72px}
+.star{position:absolute;color:var(--brown);pointer-events:none}
+.star svg{display:block;width:100%;height:100%;fill:currentColor}
+header{position:relative;display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end;margin-bottom:34px}
+.eyebrow{display:flex;gap:10px;align-items:center;margin:0 0 14px;font-size:.72rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--blue-deep)}
+.bars{display:grid;gap:6px;margin-bottom:18px;width:130px}.bars i{height:12px;border:1px solid var(--brown)}.bars i:nth-child(1){background:var(--blue)}.bars i:nth-child(2){background:var(--brown)}.bars i:nth-child(3){background:var(--taupe)}
+h1{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(2.8rem,8.2vw,6.6rem);line-height:.9;letter-spacing:-.015em;text-transform:uppercase;color:var(--brown)}
+h1 small{display:block;margin-top:10px;font-family:var(--text);font-style:italic;text-transform:none;font-size:clamp(1.05rem,2.2vw,1.5rem);letter-spacing:0;color:var(--blue-deep)}
+.subtitle{max-width:640px;margin:20px 0 0;font-family:var(--text);font-style:italic;font-size:1.05rem;line-height:1.65;color:var(--brown-soft)}
+.goal{position:relative;min-width:250px;padding:18px 22px;border:1.5px solid var(--brown);background:var(--paper);box-shadow:6px 6px 0 var(--blue)}
+.goal span{display:block;font-size:.68rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--brown-soft)}
+.goal strong{display:block;margin-top:8px;font-family:var(--text);font-style:italic;font-weight:400;font-size:1.25rem}
+.dashboard{display:grid;grid-template-columns:1.15fr 1fr;gap:20px;margin-bottom:24px}
+.panel{padding:24px;border:1.5px solid var(--brown);background:var(--paper)}
+.panel-title{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:18px}
+.panel h2{margin:0;font-family:var(--serif);font-weight:400;font-size:1.35rem}
+.progress-label{font-size:.82rem;font-weight:700;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+.progress-track{height:16px;border:1.5px solid var(--brown);background:repeating-conic-gradient(var(--blue) 0 25%,var(--paper) 0 50%) 0 0/16px 16px;position:relative}
+.progress-fill{position:absolute;inset:0 auto 0 0;width:0;background:var(--brown);transition:width .5s cubic-bezier(.3,.8,.3,1)}
+.pct{margin:14px 0 0;font-family:var(--text);font-style:italic;color:var(--brown-soft);font-size:.95rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{padding:14px;border:1px solid var(--line);background:var(--cream)}
+.stat strong{display:block;font-family:var(--serif);font-weight:400;font-size:2rem;line-height:1}
+.stat span{display:block;margin-top:8px;font-size:.74rem;color:var(--brown-soft);line-height:1.3}
+.pill-row{display:flex;justify-content:center;margin:0 0 22px}
+.pill{display:inline-flex;gap:14px;align-items:center;padding:8px 22px;border-radius:999px;background:var(--brown);color:var(--cream);font-family:var(--text);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase}
+.controls{display:grid;grid-template-columns:minmax(200px,1fr) repeat(3,minmax(130px,190px)) auto;gap:12px;margin-bottom:22px}
+input,select,button{font:inherit;color:var(--brown)}
+input,select{min-height:46px;padding:0 14px;border:1.5px solid var(--brown);border-radius:0;background:var(--paper);outline:none;transition:box-shadow .2s,border-color .2s}
+select{appearance:none;padding-right:34px;background-image:linear-gradient(45deg,transparent 50%,var(--brown) 50%),linear-gradient(135deg,var(--brown) 50%,transparent 50%);background-position:calc(100% - 18px) 52%,calc(100% - 13px) 52%;background-size:5px 5px;background-repeat:no-repeat;cursor:pointer}
+input::placeholder{color:#957f72}
+input:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{box-shadow:0 0 0 3px var(--blue);outline:none}
+button{min-height:46px;padding:0 20px;cursor:pointer;border:1.5px solid var(--brown);background:var(--brown);color:var(--cream);font-weight:600;font-size:.88rem;letter-spacing:.04em;transition:transform .15s,box-shadow .15s,background .15s}
+button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--blue)}button:active{transform:none;box-shadow:none}
+button.ghost{background:transparent;color:var(--brown)}
+.table-wrap{border:1.5px solid var(--brown);background:var(--paper)}
+.scroller{overflow-x:auto}
+table{width:100%;min-width:1040px;border-collapse:collapse}
+thead th{position:sticky;top:0;z-index:2;padding:15px 14px;background:var(--brown);color:var(--cream);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-align:left;text-transform:uppercase}
+td{padding:14px;border-top:1px solid var(--line);vertical-align:middle;font-size:.9rem}
+tbody tr{transition:background .2s}tbody tr:hover{background:rgba(157,183,216,.16)}
+tbody tr.is-complete{background:rgba(185,162,144,.18)}tbody tr.is-complete .company-name{text-decoration:line-through;text-decoration-thickness:1.5px;opacity:.6}
+.rank{font-family:var(--serif);font-size:1.15rem;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+.company-name{display:block;font-family:var(--text);font-weight:600;font-size:1.05rem}
+.company-note{display:block;max-width:300px;margin-top:3px;font-size:.74rem;color:var(--brown-soft);opacity:.85}
+.tier{display:inline-block;padding:5px 11px;border:1px solid var(--brown);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap}
+.tier-1{background:var(--brown);color:var(--cream)}.tier-2{background:var(--blue)}.tier-3{background:var(--taupe)}.tier-4{background:transparent}
+.sector{color:var(--brown-soft)}
+.career-link{color:var(--blue-deep);font-weight:600;font-size:.84rem;text-decoration:none;border-bottom:1.5px solid var(--blue);white-space:nowrap}.career-link:hover{color:var(--brown);border-color:var(--brown)}
+.status-select{min-height:38px;min-width:140px;font-size:.84rem}
+.notes-input{width:100%;min-width:210px;min-height:38px;font-size:.84rem}
+.check-cell{text-align:center}
+.check{appearance:none;width:24px;height:24px;min-height:0;padding:0;border:1.5px solid var(--brown);background:var(--cream);cursor:pointer;display:inline-grid;place-content:center;transition:background .15s}
+.check::after{content:"";width:10px;height:10px;background:var(--cream);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);transform:scale(0);transition:transform .2s}
+.check:checked{background:var(--brown)}.check:checked::after{transform:scale(1.5)}
+.empty{padding:56px 20px;text-align:center;font-family:var(--text);font-style:italic;color:var(--brown-soft)}
+.empty[hidden]{display:none}
+.quote{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;margin:30px 4px 0;font-family:var(--text);font-style:italic;line-height:1.65;color:var(--brown-soft)}
+.quote .star{position:static;width:22px;height:22px;color:var(--blue-deep)}
+.footer-note{margin:12px 4px 0;font-size:.76rem;line-height:1.6;color:var(--brown-soft);opacity:.85}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translate(-50%,30px);padding:10px 20px;border-radius:999px;background:var(--brown);color:var(--cream);font-size:.82rem;opacity:0;pointer-events:none;transition:.3s;z-index:20}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.page{width:calc(100% - 28px);padding-top:30px}header,.dashboard{grid-template-columns:1fr}.goal{min-width:0}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}}
+@media(max-width:760px){
+.scroller{overflow:visible}table,tbody,tr,td{display:block;min-width:0;width:100%}thead{display:none}
+tbody tr{position:relative;display:grid;grid-template-columns:auto 1fr auto;gap:10px 12px;padding:16px;border-top:1px solid var(--line)}
+td{padding:0;border:0}
+td.rank{grid-column:1;grid-row:1}td.name{grid-column:2;grid-row:1}td.check-cell{grid-column:3;grid-row:1}
+td.tier-td{grid-column:1/2;grid-row:2}td.sector{grid-column:2/4;grid-row:2;align-self:center;font-size:.8rem}
+td.link{grid-column:1/-1;grid-row:3}td.status{grid-column:1/-1;grid-row:4}td.notes{grid-column:1/-1;grid-row:5}
+.status-select,.notes-input{width:100%;min-height:44px}.check{width:28px;height:28px}
+}
+@media(max-width:520px){.stats,.controls{grid-template-columns:1fr}.controls input{grid-column:auto}.panel{padding:18px}.pill{letter-spacing:.1em;padding:8px 16px;gap:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main class="page">
+<div class="star" style="top:34px;right:0;width:64px;height:64px" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 0l7 33 26-22-17 29 34-4-30 16 30 16-34-4 17 29-26-22-7 33-7-33-26 22 17-29-34 4 30-16L5 44l34 4-17-29 26 22z"/></svg></div>
+<header>
+<div>
+<div class="bars" aria-hidden="true"><i></i><i></i><i></i></div>
+<p class="eyebrow">ESSEC × CentraleSupélec <span>·</span> May – Aug 2027</p>
+<h1>Summer 2027<br>Internships<small>Company tracker — 100 doors, one calm plan.</small></h1>
+<p class="subtitle">A target list for a 12-week internship in AI, data, operations, robotics, aerospace, digital transformation, or strategy.</p>
+</div>
+<div class="goal"><span>Core objective</span><strong>One exceptional first step.</strong></div>
+</header>
+<section class="dashboard">
+<article class="panel"><div class="panel-title"><h2>Application progress</h2><span class="progress-label" id="progressLabel">0 / 100 complete</span></div><div class="progress-track"><div class="progress-fill" id="progressFill"></div></div><p class="pct" id="pctText">Like the sky and the earth — steady, one step at a time.</p></article>
+<article class="panel"><div class="panel-title"><h2>Current pipeline</h2><button id="resetButton" type="button" class="ghost">Reset</button></div><div class="stats"><div class="stat"><strong id="savedCount">0</strong><span>Saved / researched</span></div><div class="stat"><strong id="appliedCount">0</strong><span>Applications sent</span></div><div class="stat"><strong id="responseCount">0</strong><span>Responses / interviews</span></div></div></article>
+</section>
+<div class="pill-row"><span class="pill">Calm <i>✦</i> Warm <i>✦</i> Balanced</span></div>
+<section class="controls" aria-label="Filters">
+<input id="searchInput" type="search" placeholder="Search company, sector, or notes…" aria-label="Search">
+<select id="tierFilter" aria-label="Tier"><option value="all">All tiers</option><option value="1">Tier 1 — Flagship</option><option value="2">Tier 2 — Industrial &amp; Deep Tech</option><option value="3">Tier 3 — AI, Consulting &amp; Scale-ups</option><option value="4">Tier 4 — Global Business</option></select>
+<select id="statusFilter" aria-label="Status"><option value="all">All statuses</option><option>Not started</option><option>Researching</option><option>Saved</option><option>Networking</option><option>Applied</option><option>Interview</option><option>Closed</option></select>
+<select id="sectorFilter" aria-label="Sector"><option value="all">All sectors</option></select>
+<button id="showShortlistButton" type="button">Show Top 20</button>
+</section>
+<section class="table-wrap"><div class="scroller"><table><thead><tr><th>#</th><th>Company</th><th>Tier</th><th>Sector</th><th>Career portal</th><th>Status</th><th>Notes / role / contact</th><th>Done</th></tr></thead><tbody id="companyTableBody"></tbody></table></div><div class="empty" id="emptyState" hidden>Nothing here — try loosening the filters.</div></section>
+<div class="quote"><span class="star" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M50 0C54 34 66 46 100 50 66 54 54 66 50 100 46 66 34 54 0 50 34 46 46 34 50 0z"/></svg></span><span>Serenity is found where calm meets richness — where ambition and ease exist together.</span></div>
+<p class="footer-note">Your tracker is stored only in this browser (local storage). “Done” means you completed your intended action for that company, not that you were accepted. For defence-linked companies, check citizenship, export-control, residency, and clearance requirements role by role.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script>
+const companies = [
+[1,"Google / Alphabet",1,"Big Tech & AI","https://www.google.com/about/careers/"],[2,"NVIDIA",1,"AI & Semiconductors","https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite"],[3,"Microsoft",1,"Big Tech & AI","https://careers.microsoft.com/"],[4,"Amazon / AWS",1,"Big Tech & Cloud","https://www.amazon.jobs/"],[5,"OpenAI",1,"Frontier AI","https://openai.com/careers/"],[6,"Mistral AI",1,"Frontier AI","https://mistral.ai/careers/"],[7,"Tesla",1,"Mobility & Energy","https://www.tesla.com/careers"],[8,"SpaceX",1,"Aerospace & Space","https://www.spacex.com/careers/"],[9,"Airbus",1,"Aerospace & Space","https://www.airbus.com/en/careers"],[10,"RTX / Collins Aerospace",1,"Aerospace & Industrial","https://careers.rtx.com/"],[11,"Safran",1,"Aerospace & Industrial","https://www.safran-group.com/jobs"],[12,"Thales",1,"Aerospace, Defence & Cyber","https://careers.thalesgroup.com/"],[13,"ASML",1,"Semiconductors & Deep Tech","https://www.asml.com/en/careers"],[14,"Siemens",1,"Industrial Technology","https://jobs.siemens.com/"],[15,"Schneider Electric",1,"Energy & Industrial Technology","https://www.se.com/ww/en/about-us/careers/"],[16,"BMW Group",1,"Mobility & Manufacturing","https://www.bmwgroup.jobs/"],[17,"Mercedes-Benz Group",1,"Mobility & Manufacturing","https://jobs.mercedes-benz.com/"],[18,"Toyota",1,"Mobility & Manufacturing","https://careers.toyota.com/"],[19,"LVMH",1,"Luxury & Global Business","https://www.lvmh.com/talents/"],[20,"Meta",1,"Big Tech & AI","https://www.metacareers.com/"],[21,"Apple",1,"Big Tech & Hardware","https://jobs.apple.com/"],[22,"McKinsey & Company",1,"Strategy Consulting","https://www.mckinsey.com/careers"],[23,"BCG / BCG X",1,"Strategy, AI & Consulting","https://careers.bcg.com/"],[24,"Bain & Company / Bain Vector",1,"Strategy & Consulting","https://www.bain.com/careers/"],[25,"Accenture",1,"Technology & Consulting","https://www.accenture.com/careers/"],
+[26,"Dassault Systèmes",2,"Industrial Software & AI","https://www.3ds.com/careers"],[27,"Bosch",2,"Engineering, IoT & Mobility","https://www.bosch.com/careers/"],[28,"GE Aerospace",2,"Aerospace & Industrial","https://jobs.gecareers.com/aerospace"],[29,"Rolls-Royce",2,"Aerospace & Energy","https://careers.rolls-royce.com/"],[30,"Honeywell",2,"Aerospace & Automation","https://careers.honeywell.com/"],[31,"ABB",2,"Robotics & Automation","https://careers.abb/global/en"],[32,"KUKA",2,"Robotics & Automation","https://www.kuka.com/en-us/company/careers"],[33,"Palantir",2,"Data & AI","https://www.palantir.com/careers/"],[34,"Databricks",2,"Data & AI","https://www.databricks.com/company/careers"],[35,"Snowflake",2,"Data & Cloud","https://careers.snowflake.com/"],[36,"Salesforce",2,"Enterprise Software & AI","https://careers.salesforce.com/"],[37,"SAP",2,"Enterprise Software","https://www.sap.com/about/careers.html"],[38,"ServiceNow",2,"Enterprise Software & AI","https://careers.servicenow.com/"],[39,"Oracle",2,"Cloud & Enterprise Software","https://careers.oracle.com/"],[40,"IBM",2,"AI, Cloud & Consulting","https://www.ibm.com/careers"],[41,"Cisco",2,"Networks, Cyber & AI","https://jobs.cisco.com/"],[42,"Dell Technologies",2,"Infrastructure & AI","https://jobs.dell.com/"],[43,"Intel",2,"Semiconductors & AI","https://jobs.intel.com/"],[44,"Qualcomm",2,"Semiconductors & Edge AI","https://careers.qualcomm.com/"],[45,"Samsung Electronics",2,"Hardware & Semiconductors","https://www.samsung.com/us/careers/"],[46,"Sony",2,"Technology & Entertainment","https://www.sony.com/en/SonyInfo/Careers/"],[47,"Boeing",2,"Aerospace & Space","https://jobs.boeing.com/"],[48,"Leonardo",2,"Aerospace & Defence","https://www.leonardo.com/en/careers"],[49,"BAE Systems",2,"Aerospace & Defence","https://www.baesystems.com/en/careers"],[50,"Eutelsat Group",2,"Space & Satellites","https://www.eutelsat.com/en/careers.html"],
+[51,"Capgemini Invent",3,"Technology Consulting","https://www.capgemini.com/careers/"],[52,"Deloitte",3,"Consulting & Professional Services","https://www2.deloitte.com/global/en/careers.html"],[53,"PwC",3,"Consulting & Professional Services","https://www.pwc.com/gx/en/careers.html"],[54,"EY",3,"Consulting & Professional Services","https://www.ey.com/en_gl/careers"],[55,"KPMG",3,"Consulting & Professional Services","https://kpmg.com/xx/en/home/careers.html"],[56,"Oliver Wyman",3,"Strategy Consulting","https://www.oliverwyman.com/careers.html"],[57,"Roland Berger",3,"Strategy Consulting","https://www.rolandberger.com/en/Join/"],[58,"Strategy&",3,"Strategy Consulting","https://www.strategyand.pwc.com/gx/en/careers.html"],[59,"BearingPoint",3,"Management & Technology Consulting","https://www.bearingpoint.com/en/careers/"],[60,"Kearney",3,"Strategy & Operations Consulting","https://www.kearney.com/careers"],[61,"Arthur D. Little",3,"Strategy & Innovation Consulting","https://www.adlittle.com/en/careers"],[62,"Wavestone",3,"Digital & Cyber Consulting","https://www.wavestone.com/en/careers/"],[63,"Artefact",3,"Data & AI Consulting","https://www.artefact.com/careers/"],[64,"Dataiku",3,"Data & AI","https://www.dataiku.com/company/careers/"],[65,"Hugging Face",3,"Open-Source AI","https://huggingface.co/jobs"],[66,"Pasqal",3,"Quantum Computing","https://www.pasqal.com/careers/"],[67,"Owkin",3,"AI & Health Tech","https://owkin.com/careers"],[68,"Exotec",3,"Robotics & Automation","https://www.exotec.com/careers/"],[69,"Harmattan AI",3,"Defence Tech & AI","https://harmattan.ai/"],[70,"Prophesee",3,"Computer Vision & Deep Tech","https://www.prophesee.ai/careers/"],[71,"BlaBlaCar",3,"Mobility Tech","https://careers.blablacar.com/"],[72,"Back Market",3,"Marketplace & Circular Tech","https://www.backmarket.com/en-us/careers"],[73,"Doctolib",3,"Health Tech","https://careers.doctolib.com/"],[74,"Qonto",3,"Fintech","https://qonto.com/en/careers"],[75,"Picnic",3,"E-commerce & Operations","https://jobs.picnic.app/"],
+[76,"JPMorgan Chase",4,"Finance & Technology","https://careers.jpmorgan.com/"],[77,"Goldman Sachs",4,"Finance & Technology","https://www.goldmansachs.com/careers/"],[78,"Morgan Stanley",4,"Finance & Technology","https://www.morganstanley.com/careers/"],[79,"BlackRock",4,"Finance & Technology","https://careers.blackrock.com/"],[80,"Mastercard",4,"Payments & Data","https://careers.mastercard.com/"],[81,"Visa",4,"Payments & Data","https://corporate.visa.com/en/careers.html"],[82,"American Express",4,"Finance & Global Services","https://www.americanexpress.com/en-us/careers/"],[83,"BNP Paribas",4,"Finance & International Banking","https://group.bnpparibas/en/careers"],[84,"Crédit Agricole Group",4,"Finance & International Banking","https://groupecreditagricole.jobs/"],[85,"AXA",4,"Insurance, Data & AI","https://www.axa.com/en/careers"],[86,"Allianz",4,"Insurance, Data & AI","https://careers.allianz.com/"],[87,"Zurich Insurance Group",4,"Insurance & Global Business","https://www.zurich.com/en/careers"],[88,"Air France–KLM",4,"Aviation & Operations","https://careers.airfranceklm.com/"],[89,"Lufthansa Group",4,"Aviation & Operations","https://careers.lufthansagroup.com/"],[90,"Emirates Group",4,"Aviation & Travel","https://www.emiratesgroupcareers.com/"],[91,"Booking Holdings / Booking.com",4,"Travel Tech & Operations","https://careers.booking.com/"],[92,"Expedia Group",4,"Travel Tech & Operations","https://careers.expediagroup.com/"],[93,"Uber",4,"Mobility & Marketplace","https://www.uber.com/us/en/careers/"],[94,"Maersk",4,"Logistics & Supply Chain","https://www.maersk.com/careers"],[95,"DHL Group",4,"Logistics & Supply Chain","https://careers.dhl.com/"],[96,"L'Oréal",4,"Consumer, Data & Operations","https://careers.loreal.com/"],[97,"Hermès",4,"Luxury & Operations","https://jobs.hermes.com/"],[98,"Danone",4,"Consumer & Supply Chain","https://careers.danone.com/"],[99,"Unilever",4,"Consumer & Supply Chain","https://careers.unilever.com/"],[100,"Nestlé",4,"Consumer & Supply Chain","https://www.nestle.com/jobs"]
+];
+const statuses=["Not started","Researching","Saved","Networking","Applied","Interview","Closed"],storageKey="summer2027InternshipTrackerV1";
+let tracker={};try{tracker=JSON.parse(localStorage.getItem(storageKey)||"{}")}catch(e){tracker={}}
+let shortlistOnly=false;
+const $=id=>document.getElementById(id);
+const body=$("companyTableBody"),emptyState=$("emptyState"),searchInput=$("searchInput"),tierFilter=$("tierFilter"),statusFilter=$("statusFilter"),sectorFilter=$("sectorFilter"),progressFill=$("progressFill"),progressLabel=$("progressLabel"),savedCount=$("savedCount"),appliedCount=$("appliedCount"),responseCount=$("responseCount"),pctText=$("pctText"),toast=$("toast");
+let toastT;function say(m){toast.textContent=m;toast.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>toast.classList.remove("show"),1400)}
+function stateFor(id){return tracker[id]||{status:"Not started",notes:"",done:false}}
+function persist(){try{localStorage.setItem(storageKey,JSON.stringify(tracker))}catch(e){say("Could not save — storage is full or blocked")}}
+function saveTracker(){persist();updateDashboard()}
+function buildSectorFilter(){[...new Set(companies.map(c=>c[3]))].sort().forEach(s=>{const o=document.createElement("option");o.value=s;o.textContent=s;sectorFilter.appendChild(o)})}
+function makeStatusSelect(id,selected){const s=document.createElement("select");s.className="status-select";s.setAttribute("aria-label","Status");statuses.forEach(x=>{const o=document.createElement("option");o.value=x;o.textContent=x;o.selected=x===selected;s.appendChild(o)});s.addEventListener("change",()=>{tracker[id]={...stateFor(id),status:s.value};saveTracker();say("Status saved");if(statusFilter.value!=="all")renderTable()});return s}
+function cell(cls,node){const td=document.createElement("td");if(cls)td.className=cls;if(typeof node==="string")td.innerHTML=node;else if(node)td.appendChild(node);return td}
+function renderTable(){
+const q=searchInput.value.trim().toLowerCase(),tier=tierFilter.value,status=statusFilter.value,sector=sectorFilter.value;
+body.innerHTML="";
+const list=companies.filter(c=>{const[r,n,t,sec]=c,st=stateFor(r);return(!shortlistOnly||r<=20)&&(tier==="all"||String(t)===tier)&&(status==="all"||st.status===status)&&(sector==="all"||sec===sector)&&`${n} ${sec} ${st.notes}`.toLowerCase().includes(q)});
+emptyState.hidden=list.length!==0;
+const frag=document.createDocumentFragment();
+list.forEach(c=>{const[rank,name,t,sec,url]=c,st=stateFor(rank),row=document.createElement("tr");
+if(st.done)row.classList.add("is-complete");
+row.appendChild(cell("rank",String(rank).padStart(2,"0")));
+row.appendChild(cell("name",`<span class="company-name">${name}</span><span class="company-note">AI, data, operations, robotics, digital or strategy.</span>`));
+row.appendChild(cell("tier-td",`<span class="tier tier-${t}">Tier ${t}</span>`));
+row.appendChild(cell("sector",sec));
+row.appendChild(cell("link",`<a class="career-link" href="${url}" target="_blank" rel="noopener noreferrer">Open portal ↗</a>`));
+row.appendChild(cell("status",makeStatusSelect(rank,st.status)));
+const n=document.createElement("input");n.className="notes-input";n.type="text";n.placeholder="Role, link, recruiter, deadline…";n.value=st.notes;n.setAttribute("aria-label","Notes for "+name);
+n.addEventListener("input",()=>{tracker[rank]={...stateFor(rank),notes:n.value};persist()});
+row.appendChild(cell("notes",n));
+const chk=document.createElement("input");chk.type="checkbox";chk.className="check";chk.checked=st.done;chk.setAttribute("aria-label","Done: "+name);
+chk.addEventListener("change",()=>{tracker[rank]={...stateFor(rank),done:chk.checked};saveTracker();row.classList.toggle("is-complete",chk.checked);say(chk.checked?"Marked done ✦":"Unmarked")});
+row.appendChild(cell("check-cell",chk));
+frag.appendChild(row)});
+body.appendChild(frag);updateDashboard()}
+function updateDashboard(){
+const states=companies.map(([r])=>stateFor(r)),done=states.filter(s=>s.done).length,
+saved=states.filter(s=>["Saved","Networking","Applied","Interview","Closed"].includes(s.status)).length,
+applied=states.filter(s=>["Applied","Interview","Closed"].includes(s.status)).length,
+resp=states.filter(s=>["Interview","Closed"].includes(s.status)).length,pct=Math.round(done/companies.length*100);
+progressFill.style.width=pct+"%";progressLabel.textContent=`${done} / ${companies.length} complete`;
+savedCount.textContent=saved;appliedCount.textContent=applied;responseCount.textContent=resp;
+pctText.textContent=pct===0?"Like the sky and the earth — steady, one step at a time.":pct<50?`${pct}% of the way. Calm, warm, balanced.`:pct<100?`${pct}% — beautifully on track.`:"Every door knocked on. Breathe."}
+[searchInput,tierFilter,statusFilter,sectorFilter].forEach(e=>{e.addEventListener("input",renderTable);e.addEventListener("change",renderTable)});
+$("showShortlistButton").addEventListener("click",e=>{shortlistOnly=!shortlistOnly;e.currentTarget.textContent=shortlistOnly?"Show All 100":"Show Top 20";renderTable()});
+$("resetButton").addEventListener("click",()=>{if(confirm("Reset all statuses, notes, and checkboxes in this browser?")){tracker={};localStorage.removeItem(storageKey);renderTable();say("Tracker reset")}});
+buildSectorFilter();renderTable();
+if("serviceWorker"in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))}
+</script>
+</body>
+</html>
